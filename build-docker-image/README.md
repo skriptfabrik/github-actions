@@ -22,6 +22,7 @@ jobs:
 
 | Name                | Required | Default                    | Description                         |
 | ------------------- | -------- | -------------------------- | ----------------------------------- |
+| `annotations`       | `false`  | `""`                       | List of custom annotations          |
 | `build-args`        | `false`  | `""`                       | List of build arguments             |
 | `context`           | `false`  | `.`                        | Build context                       |
 | `file`              | `false`  | `{context}/Dockerfile`     | Path to the Dockerfile              |
