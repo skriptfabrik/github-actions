@@ -12,14 +12,11 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
-  checks: write
   contents: read
-  issues: write
-  pull-requests: write
 
 jobs:
-  lint-commits:
-    name: Lint Commit Message Format
+  check-commits:
+    name: Check Commit Messages
     if: ${{ github.actor != 'renovate[bot]' && github.actor != 'github-actions[bot]' }}
     runs-on: ubuntu-latest
 
@@ -30,19 +27,18 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Setup Node.js and pnpm
-        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+      - name: Setup mise
+        uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
         with:
-          cache: true
+          install: false
 
-      - name: 🔍 Lint all commit messages
-        run: |
-          pnpm -s run lint:commits \
-            --from ${{ github.event.pull_request.head.sha }}~${{ github.event.pull_request.commits }} \
-            --to ${{ github.event.pull_request.head.sha }}
+      - name: 🔍 Check all commit messages
+        env:
+          MISE_TASK_RUN_AUTO_INSTALL: false
+        run: mise run check:commits ${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}
 
-  lint-deps:
-    name: Lint Dependencies, Files and Exports
+  check-format:
+    name: Check File Formatting
     runs-on: ubuntu-latest
 
     steps:
@@ -51,64 +47,19 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Setup Node.js and pnpm
-        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+      - name: Setup mise
+        uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
         with:
-          cache: true
+          install_args: dprint
 
-      - name: 🔍 Find unused files, dependencies and exports
-        run: pnpm -s run lint:deps --reporter github-actions
-
-  lint-files:
-    name: Lint File Format
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: 🏗 Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Restore dprint plugin cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          persist-credentials: false
-
-      - name: Setup Node.js and pnpm
-        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
-        with:
-          cache: true
+          path: ~/.cache/dprint
+          key: ${{ runner.os }}-dprint-V1-${{ hashFiles('dprint.json') }}
+          restore-keys: ${{ runner.os }}-dprint-V1-
 
       - name: 🔍 Check if the files are formatted
-        run: pnpm -s run lint:files
-
-  lint-markdown:
-    name: Lint Markdown Files
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: 🏗 Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Setup Node.js and pnpm
-        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
-        with:
-          cache: true
-
-      - name: 🔍 Lint all Markdown files
-        run: pnpm -s run lint:markdown
-
-  lint-versions:
-    name: Lint Consistency of Versions and Ranges
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: 🏗 Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Setup Node.js and pnpm
-        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
-        with:
-          cache: true
-
-      - name: 🔍 Lint all versions and ranges
-        run: pnpm -s run lint:versions
+        env:
+          MISE_TASK_RUN_AUTO_INSTALL: false
+        run: mise run check:format

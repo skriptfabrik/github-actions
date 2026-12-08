@@ -4,11 +4,11 @@
 
 This action provides the following functionality for GitHub Actions users:
 
-* Export app with Expo
-* Upload client and server source maps to separate Sentry projects (optional)
-* Remove server source maps before deploying
-* Deploy web app using EAS
-* Upload deployment artifact
+- Export app with Expo
+- Upload client and server source maps to separate Sentry projects (optional)
+- Remove server source maps before deploying
+- Deploy web app using EAS
+- Upload deployment artifact
 
 ## Requirements
 
@@ -30,7 +30,7 @@ an `.env.local` file in the working directory. When enabled:
    `build` otherwise (`web.output: "single"`).
 3. **Server/API bundle** (e.g. Cloudflare Worker functions, present when
    `web.output: "server"` produces a `build/server` directory) — source maps are
-   uploaded to a *separate, dedicated* Sentry project, so client and server errors
+   uploaded to a _separate, dedicated_ Sentry project, so client and server errors
    are tracked independently. This project is configured via
    `EXPO_SERVER_SENTRY_PROJECT` in `.env.local` and is **required** whenever
    `build/server` exists; the action fails otherwise.
