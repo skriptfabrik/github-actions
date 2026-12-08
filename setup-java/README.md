@@ -4,8 +4,8 @@
 
 This action provides the following functionality for GitHub Actions users:
 
-* Setup Java
-  * Enable Gradle cache
+- Setup Java
+  - Enable Gradle cache
 
 ## Usage
 
@@ -20,11 +20,11 @@ jobs:
 
 ## Inputs
 
-| Name                | Required | Default   | Description                            |
-| ------------------- | -------- | --------- | -------------------------------------- |
-| `java-distribution` | `false`  | `""`      | The Java distribution to use           |
-| `java-version`      | `false`  | `""`      | The Java version to use                |
-| `java-version-file` | `false`  | `""`      | The file to read the Java version from |
+| Name                | Required | Default | Description                            |
+| ------------------- | -------- | ------- | -------------------------------------- |
+| `java-distribution` | `false`  | `""`    | The Java distribution to use           |
+| `java-version`      | `false`  | `""`    | The Java version to use                |
+| `java-version-file` | `false`  | `""`    | The file to read the Java version from |
 
 ## Outputs
 

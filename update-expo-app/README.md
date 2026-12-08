@@ -4,7 +4,7 @@
 
 This action provides the following functionality for GitHub Actions users:
 
-* Update Expo app using EAS
+- Update Expo app using EAS
 
 ## Requirements
 
@@ -31,9 +31,9 @@ jobs:
 
 ## Inputs
 
-| Name                | Required | Default   | Description                              |
-| ------------------- | -------- | --------- | ---------------------------------------- |
-| `working-directory` | `false`  | `""`      | Working directory for the update command |
+| Name                | Required | Default | Description                              |
+| ------------------- | -------- | ------- | ---------------------------------------- |
+| `working-directory` | `false`  | `""`    | Working directory for the update command |
 
 ## Outputs
 

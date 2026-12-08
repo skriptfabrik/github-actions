@@ -2,6 +2,7 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended",
+    "github>skriptfabrik/shared-mise-tasks",
     ":disableRateLimiting",
     ":gitSignOff",
     ":semanticCommits",
@@ -14,8 +15,7 @@
     "custom.regex",
     "devcontainer",
     "github-actions",
-    "mise",
-    "npm"
+    "mise"
   ],
   "customManagers": [
     {
@@ -26,6 +26,15 @@
         "//\\s*renovate:\\s*datasource=(?<datasource>\\S+)\\s+depName=(?<depName>\\S+)\\s*\\n\\s*\"version\":\\s*\"(?<currentValue>[^\"]+)\""
       ],
       "extractVersionTemplate": "^v(?<version>.*)$"
+    },
+    {
+      "customType": "regex",
+      "description": "dprint plugins referenced as npm packages",
+      "managerFilePatterns": ["/^dprint\\.json$/"],
+      "matchStrings": [
+        "\"npm:(?<depName>(?:@[^/\"]+/)?[^@\"]+)@(?<currentValue>[^\"]+)\""
+      ],
+      "datasourceTemplate": "npm"
     }
   ],
   "lockFileMaintenance": {
@@ -47,6 +56,13 @@
       "schedule": ["* * * * 0"]
     },
     {
+      "description": "dprint plugins are updated on Sundays",
+      "matchManagers": ["custom.regex"],
+      "matchFileNames": ["dprint.json"],
+      "addLabels": ["dprint"],
+      "schedule": ["* * * * 0"]
+    },
+    {
       "description": "GitHub Actions are updated on Sundays",
       "matchManagers": ["github-actions"],
       "addLabels": ["github_actions"],
@@ -57,19 +73,6 @@
       "matchManagers": ["mise"],
       "addLabels": ["mise"],
       "schedule": ["* * * * 0"]
-    },
-    {
-      "description": "JavaScript dependencies are updated on Mondays once released for a day",
-      "matchManagers": ["npm"],
-      "addLabels": ["javascript"],
-      "minimumReleaseAge": "1 day",
-      "schedule": ["* * * * 1"]
-    },
-    {
-      "description": "Commitlint dependencies are grouped together",
-      "matchManagers": ["npm"],
-      "matchPackageNames": ["@commitlint/*"],
-      "groupName": "commitlint"
     },
     {
       "description": "Lock file maintenance runs early on Mondays without a release age",

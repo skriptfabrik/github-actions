@@ -4,11 +4,11 @@
 
 This action provides the following functionality for GitHub Actions users:
 
-* Prepare everything for EAS
-  * Use PNPM as packager
-  * Ensure working directory is initialized with project ID
-  * Configure the project to support EAS build/update
-  * Pull environment variables from EAS
+- Prepare everything for EAS
+  - Use PNPM as packager
+  - Ensure working directory is initialized with project ID
+  - Configure the project to support EAS build/update
+  - Pull environment variables from EAS
 
 ## Usage
 
