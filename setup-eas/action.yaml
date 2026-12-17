@@ -73,7 +73,9 @@ runs:
         sudo sysctl fs.inotify.max_user_instances=524288
         sudo sysctl fs.inotify.max_user_watches=524288
         sudo sysctl fs.inotify.max_queued_events=524288
-        sudo sysctl -p
+        if [ -f /etc/sysctl.conf ]; then
+          sudo sysctl -p
+        fi
         echo "::endgroup::"
         # Export Expo token
         echo "EXPO_TOKEN=${EXPO_TOKEN}" >> $GITHUB_ENV
