@@ -4,7 +4,7 @@ experimental = true
 
 [tools]
 dprint = "0.67.1"
-gh = "2.107.0"
+gh = "2.108.0"
 jq = "1.8.2"
 
 [tasks.check]
