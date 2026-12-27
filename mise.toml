@@ -3,7 +3,7 @@
 experimental = true
 
 [tools]
-dprint = "0.67.1"
+dprint = "0.67.2"
 gh = "2.108.0"
 jq = "1.8.2"
 
